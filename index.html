@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بوابة الاستئذان · مدرسة رياض الأزهار (بطل مركزي)</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face{font-family:'Cairo';src:url('https://fonts.gstatic.com/s/cairo/v22/SLXGc1nY6HkvalIhTeg.woff2') format('woff2');font-display:swap;}
+    *{font-family:'Cairo',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    :root{--brand-magenta:#B51A78;--brand-blue:#1E6ACB;--brand-yellow:#FFD54A;}
+    .bg-brand{
+      background:
+        radial-gradient(1000px 500px at 80% -10%, color-mix(in oklab, var(--brand-magenta) 30%, transparent), transparent 60%),
+        radial-gradient(1000px 500px at 10% 120%, color-mix(in oklab, var(--brand-blue) 30%, transparent), transparent 60%),
+        linear-gradient(180deg,#0e1426,#0f172a 60%,#0f172a);
+    }
+    .tile{
+      background:linear-gradient(160deg, color-mix(in oklab, var(--brand-magenta) 8%, white) 0%, color-mix(in oklab, var(--brand-blue) 10%, white) 100%);
+      color:#0b1324;border:1px solid color-mix(in oklab, var(--brand-blue) 25%, transparent);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .tile:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  </style>
+
+</head>
+<body class="min-h-screen bg-brand text-slate-100">
+  <main class=" mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <section class="max-w-4xl mx-auto text-center mb-10">
+      <div class="relative inline-block">
+        <span class="absolute inset-0 blur-2xl opacity-50" 
+              style="background:radial-gradient(60% 60% at 50% 50%, #B51A78 0%, #1E6ACB 60%, transparent 70%);"></span>
+        <img src="logo.png" alt="شعار مدرسة رياض الأزهار"
+             class="relative w-28 h-28 mx-auto object-contain drop-shadow-xl" loading="eager">
+      </div>
+      <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold">مدرسة رياض الأزهار</h1>
+      <p class="text-slate-300 mt-1">بوابة الاستئذان</p>
+    </section>
+
+    <!-- الكروت فوق بعض -->
+    <div class="flex flex-col gap-6 max-w-5xl mx-auto">
+      <!-- 1) طلب استئذان الطالب -->
+      <a href="student-request.html" class="tile rounded-3xl p-6 shadow-xl flex items-center justify-center">
+        <div class="flex flex-col items-center text-center gap-3">
+          <svg class="w-12 h-12 text-black/60" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12a5 5 0 100-10 5 5 0 000 10zM21 20a9 9 0 10-18 0v1h18v-1z"/>
+          </svg>
+          <div class="text-xl font-semibold">طلب استئذان الطالب</div>
+          <p class="text-slate-700">تعبئة طلب جديد</p>
+        </div>
+      </a>
+
+      <!-- 2) استئذان الكادر التعليمي -->
+      <a href="teacher-request.html" class="tile rounded-3xl p-6 shadow-xl flex items-center justify-center">
+        <div class="flex flex-col items-center text-center gap-3">
+          <svg class="w-12 h-12 text-black/60" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3l8 4-8 4-8-4 8-4zm0 7l8 4-8 4-8-4 8-4zm-6 7l6 3 6-3"/>
+          </svg>
+          <div class="text-xl font-semibold">استئذان الكادر التعليمي</div>
+          <p class="text-slate-700">تقديم طلبات الكادر التعليمي</p>
+        </div>
+      </a>
+
+      <!-- 3) دخول الإدارة -->
+      <a href="admin.html" class="tile rounded-3xl p-6 shadow-xl flex items-center justify-center">
+        <div class="flex flex-col items-center text-center gap-3">
+          <svg class="w-12 h-12 text-black/60" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12a5 5 0 100-10 5 5 0 000 10zM4 22v-2a6 6 0 016-6h4a6 6 0 016 6v2H4z"/>
+          </svg>
+          <div class="text-xl font-semibold">دخول الإدارة</div>
+          <p class="text-slate-700">لوحة اعتماد الطلبات</p>
+        </div>
+      </a>
+    </div>
+
+  
+    
+
+  
+    
+
+  
+    
+
+  
+    <footer class="mt-16 pt-6 pb-10 text-center text-slate-300/90 text-sm border-t border-white/10">
+      <div>© <span id="yy"></span> مدرسة رياض الأزهار — جميع الحقوق محفوظة.</div>
+      <div class="mt-1">بإشراف <span class="font-semibold">الأستاذة أمنية البلوشية</span> — <span>مساعد المدير</span></div>
+    </footer>
+    <script>
+      (function(){ var y = new Date().getFullYear(); var el = document.getElementById('yy'); if(el) el.textContent = y; })();
+    </script>
+
+  </main>
+</body>
+</html>

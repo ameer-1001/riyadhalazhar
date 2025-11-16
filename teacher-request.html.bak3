@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>استئذان الكادر التعليمي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face{
+      font-family: 'Cairo';
+      src: url('https://fonts.gstatic.com/s/cairo/v22/SLXGc1nY6HkvalIhTeg.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    *{font-family: 'Cairo', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;}
+  
+    :root{
+      --brand-magenta:#B51A78; /* من الشعار */
+      --brand-blue:#1E6ACB;   /* من الشعار */
+      --brand-yellow:#FFD54A; /* الشمس */
+      --bg-dark:#0f172a;      /* slate-900 تقريباً */
+    }
+    .bg-brand {
+      background: radial-gradient(1000px 500px at 80% -10%, color-mix(in oklab, var(--brand-magenta) 30%, transparent), transparent 60%),
+                  radial-gradient(1000px 500px at 10% 120%, color-mix(in oklab, var(--brand-blue) 30%, transparent), transparent 60%),
+                  linear-gradient(180deg, #0e1426, #0f172a 60%, #0f172a);
+    }
+    .tile {
+      background: linear-gradient(160deg, color-mix(in oklab, var(--brand-magenta) 8%, white) 0%, color-mix(in oklab, var(--brand-blue) 10%, white) 100%);
+      color:#0b1324;
+      border:1px solid color-mix(in oklab, var(--brand-blue) 25%, transparent);
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--brand-magenta), var(--brand-blue));
+      color:white;
+      border:1px solid color-mix(in oklab, var(--brand-blue) 40%, var(--brand-magenta) 40%);
+    }
+    .btn-primary:hover{ filter: brightness(1.05); }
+    .accent { color: var(--brand-yellow); }
+    .border-accent{ border-color: color-mix(in oklab, var(--brand-yellow) 60%, white); }
+    
+.floating-logo{
+  position:fixed;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  width:170px;
+  height:auto;
+  z-index:10;
+  opacity:.16; /* watermark-like transparency */
+  pointer-events:none;
+  user-select:none;
+}
+@media (max-width:640px){
+  .floating-logo{width:120px; right:10px; opacity:.14;}
+}}
+                </style>
+            
+</head>
+<body class="min-h-screen bg-brand text-slate-100">
+  <main class=" mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-1 h-7 bg-emerald-500 rounded-full"></div>
+      <h1 class="text-2xl font-bold tracking-tight">استئذان الكادر التعليمي</h1>
+    </div>
+
+    <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- اسم المعلم/المعلمة -->
+      <div class="rounded-2xl tile text-slate-900 p-4 shadow-xl">
+        <div class="text-xs opacity-80 mb-1">بيانات المعلم/المعلمة</div>
+        <label class="block text-sm font-medium mb-1">اسم المعلم/المعلمة</label>
+        <input type="text" class="w-full h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm" placeholder="أدخل الاسم الكامل" required />
+      </div>
+
+      <!-- الرقم الوظيفي بدلاً من القسم -->
+      <div class="rounded-2xl tile text-slate-900 p-4 shadow-xl">
+        <div class="text-xs opacity-80 mb-1">بيانات المعلم/المعلمة</div>
+        <label class="block text-sm font-medium mb-1">الرقم الوظيفي</label>
+        <input type="text" inputmode="numeric" pattern="\d*" class="w-full h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm" placeholder="مثال: 123456" required />
+      </div>
+
+      <!-- التاريخ والوقت -->
+      <div class="rounded-2xl tile text-slate-900 p-4 shadow-xl">
+        <div class="text-xs opacity-80 mb-1">الوقت</div>
+        <label class="block text-sm font-medium mb-1">التاريخ والوقت</label>
+        <input id="dt" type="datetime-local" class="w-full max-w-xs h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm" required />
+      </div>
+
+      <!-- وقت العودة الجديد -->
+      <div class="rounded-2xl tile text-slate-900 p-4 shadow-xl">
+        <div class="text-xs opacity-80 mb-1">الوقت</div>
+        <label class="block text-sm font-medium mb-1">وقت العودة</label>
+        <input id="ret" type="time" class="w-full max-w-xs h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm" />
+      <p id="ret-error" class="mt-2 text-xs text-red-200 hidden">يجب أن يكون وقت العودة بعد وقت الخروج.</p>
+      </div>
+
+      <!-- سبب الاستئذان -->
+      <div class="rounded-2xl tile text-slate-900 p-4 shadow-xl md:col-span-2">
+        <div class="text-xs opacity-80 mb-1">تفاصيل</div>
+        <label class="block text-sm font-medium mb-1">سبب الاستئذان</label>
+        <textarea class="w-full min-h-[90px] rounded-xl border border-emerald-700/30 bg-white/95 p-3 text-sm" placeholder="اكتب سبب الاستئذان" required></textarea>
+      </div>
+
+      <!-- أزرار -->
+      <div class="md:col-span-2 flex items-center justify-between gap-3">
+        <a href="index.html" class="px-4 py-2 rounded-xl border border-emerald-400/40 bg-brand text-slate-100 hover:bg-slate-800 transition text-sm">رجوع</a>
+        <button type="submit" class="inline-flex items-center gap-2 px-5 py-2 rounded-2xl bg-brand text-emerald-300 border border-emerald-400/40 hover:bg-slate-800 hover:text-emerald-200 shadow-lg transition text-sm">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          إرسال الطلب
+        </button>
+      </div>
+    </form>
+  
+    <!-- Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center">
+      <div class="absolute inset-0 bg-black/60"></div>
+      <div class="relative bg-white rounded-2xl w-full max-w-md mx-4 p-6 text-slate-800">
+        <h2 class="text-lg font-bold mb-3">تأكيد الإرسال</h2>
+        <p class="text-sm text-slate-600 mb-4">هل أنتِ متأكدة من إرسال الطلب بالتفاصيل التالية؟</p>
+        <div class="rounded-xl border border-slate-200 p-3 text-sm mb-4 bg-slate-50">
+          <div class="flex items-center justify-between"><span class="text-slate-500">التاريخ والوقت:</span><span id="summary-dt" class="font-medium"></span></div>
+          <div class="flex items-center justify-between"><span class="text-slate-500">وقت العودة:</span><span id="summary-ret" class="font-medium"></span></div>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button id="cancel-modal" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700">إلغاء</button>
+          <button id="confirm-send" class="px-5 py-2 rounded-xl bg-emerald-600 text-white">تأكيد الإرسال</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success toast -->
+    <div id="success-toast" class="fixed bottom-4 right-4 z-50 hidden">
+      <div class="bg-emerald-600 text-white rounded-xl px-4 py-3 shadow-lg">
+        تم إرسال الطلب بنجاح.
+      </div>
+    </div>
+
+  
+    
+
+  
+    
+
+  
+    <footer class="mt-16 pt-6 pb-10 text-center text-slate-300/90 text-sm border-t border-white/10">
+      <div>© <span id="yy"></span> مدرسة رياض الأزهار — جميع الحقوق محفوظة.</div>
+      <div class="mt-1">بإشراف <span class="font-semibold">الأستاذة أمنية البلوشية</span> — <span>مساعد المدير</span></div>
+    </footer>
+    <script>
+      (function(){ var y = new Date().getFullYear(); var el = document.getElementById('yy'); if(el) el.textContent = y; })();
+    </script>
+
+  </main>
+
+  <script>
+    // تعبئة التاريخ والوقت عند التحميل
+    (function () {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      const value = `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+      const input = document.getElementById('dt');
+      if (input) input.value = value;
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const dt = document.getElementById('dt');
+      const ret = document.getElementById('ret');
+      const err = document.getElementById('ret-error');
+      const form = document.querySelector('form');
+
+      function parseDT(val){
+        // val example: "2025-10-20T11:54"
+        const d = new Date(val);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      function combineReturn(dtDate, retVal){
+        // retVal example: "13:30"
+        const m = /^\s*(\d{2}):(\d{2})\s*$/.exec(retVal || '');
+        if(!dtDate || !m) return null;
+        const r = new Date(dtDate);
+        r.setSeconds(0,0);
+        r.setHours(parseInt(m[1],10), parseInt(m[2],10));
+        return r;
+      }
+      function showError(show){
+        err.classList.toggle('hidden', !show);
+        if(show){
+          ret.classList.add('border-red-400','focus:border-red-500','focus:ring-red-500');
+        }else{
+          ret.classList.remove('border-red-400','focus:border-red-500','focus:ring-red-500');
+        }
+      }
+      function validate(){
+        const dtDate = parseDT(dt.value);
+        const retDate = combineReturn(dtDate, ret.value);
+        const ok = dtDate && retDate && (retDate.getTime() > dtDate.getTime());
+        showError(!ok);
+        return !!ok;
+      }
+
+      dt.addEventListener('change', validate);
+      ret.addEventListener('change', validate);
+
+      form.addEventListener('submit', function(e){
+        if(!validate()){
+          e.preventDefault();
+          ret.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const form = document.querySelector('form');
+      const modal = document.getElementById('confirm-modal');
+      const cancelBtn = document.getElementById('cancel-modal');
+      const confirmBtn = document.getElementById('confirm-send');
+      const toast = document.getElementById('success-toast');
+      const dt = document.getElementById('dt');
+      const ret = document.getElementById('ret');
+      const summaryDt = document.getElementById('summary-dt');
+      const summaryRet = document.getElementById('summary-ret');
+
+      function openModal(){
+        // fill summary
+        summaryDt.textContent = dt && dt.value ? new Date(dt.value).toLocaleString() : '-';
+        summaryRet.textContent = ret && ret.value ? ret.value : '-';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal(){
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      function showToast(){
+        toast.classList.remove('hidden');
+        setTimeout(()=>toast.classList.add('hidden'), 2000);
+      }
+
+      // Intercept submit
+      form.addEventListener('submit', function(e){
+        // Keep any existing validation (return time > start)
+        // If there is a validation function from previous script, call it safely
+        const possibleValidate = window.validate;
+        if (typeof possibleValidate === 'function' && !possibleValidate()) {
+          // validation script will show the error; do not proceed
+          e.preventDefault();
+          return;
+        }
+        e.preventDefault();
+        openModal();
+      });
+
+      cancelBtn.addEventListener('click', function(){
+        closeModal();
+      });
+
+      confirmBtn.addEventListener('click', function(){
+        closeModal();
+        showToast();
+        // reset the form as we don't have backend; optionally redirect to home
+        form.reset();
+        // Refill datetime after reset
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        if (dt) dt.value = `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+      });
+    })();
+  </script>
+
+  <img src="assets/logo.png" alt="شعار المدرسة" class="floating-logo" aria-hidden="true" />
+
+<script>
+(function(){
+  const KEY = 'teacher_requests_v1';
+  function save(rec){
+    const a = JSON.parse(localStorage.getItem(KEY)||'[]');
+    a.unshift(rec); localStorage.setItem(KEY, JSON.stringify(a));
+  }
+  function pick(sel){ const el=document.querySelector(sel); return el?el.value.trim():''; }
+  function findByPlaceholder(words){
+    const inputs = Array.from(document.querySelectorAll('input,textarea,select'));
+    for(const el of inputs){
+      const ph = (el.getAttribute('placeholder')||'') + ' ' + (el.previousElementSibling?.textContent||'');
+      if(words.some(w=>ph.includes(w))) return el.value.trim();
+    }
+    return '';
+  }
+  const form = document.querySelector('form');
+  if(form){
+    form.addEventListener('submit', (e)=>{
+      try{
+        const rec = {
+          dt:  document.querySelector('input[type="datetime-local"], #dt')?.value || new Date().toISOString(),
+          name: pick('#teacher-name') || findByPlaceholder(['اسم المعلم/المعلمة','الاسم']),
+          empId: findByPlaceholder(['الرقم الوظيفي','وظيفي']),
+          ret:  document.querySelector('#ret, input[type="time"]')?.value || '',
+          reason: document.querySelector('textarea')?.value.trim() || ''
+        };
+        save(rec);
+      }catch(err){ console.error(err); }
+    }, true);
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  const AR_MSGS = {
+    valueMissing:   'هذا الحقل مطلوب.',
+    typeMismatch:   'الرجاء إدخال قيمة صحيحة.',
+    patternMismatch:'الرجاء مطابقة الصيغة المطلوبة.',
+    tooShort:       'النص أقصر من المطلوب.',
+    tooLong:        'النص أطول من المطلوب.',
+    rangeUnderflow: 'القيمة أقل من الحد المسموح.',
+    rangeOverflow:  'القيمة أكبر من الحد المسموح.',
+    stepMismatch:   'القيمة غير صحيحة.',
+    badInput:       'القيمة المدخلة غير صالحة.'
+  };
+  function messageFor(el){
+    const v = el.validity;
+    if (v.valueMissing)   return el.dataset.msgRequired || AR_MSGS.valueMissing;
+    if (v.typeMismatch)   return el.dataset.msgType     || AR_MSGS.typeMismatch;
+    if (v.patternMismatch)return el.dataset.msgPattern  || AR_MSGS.patternMismatch;
+    if (v.tooShort)       return el.dataset.msgTooShort || AR_MSGS.tooShort;
+    if (v.tooLong)        return el.dataset.msgTooLong  || AR_MSGS.tooLong;
+    if (v.rangeUnderflow) return el.dataset.msgMin      || AR_MSGS.rangeUnderflow;
+    if (v.rangeOverflow)  return el.dataset.msgMax      || AR_MSGS.rangeOverflow;
+    if (v.stepMismatch)   return el.dataset.msgStep     || AR_MSGS.stepMismatch;
+    if (v.badInput)       return el.dataset.msgBad      || AR_MSGS.badInput;
+    return '';
+  }
+  document.querySelectorAll('form').forEach(form => {
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', () => el.setCustomValidity(''));
+      el.addEventListener('invalid', () => {
+        el.setCustomValidity('');
+        const msg = messageFor(el);
+        if (msg) el.setCustomValidity(msg);
+      }, {capture:true});
+    });
+  });
+  const civilId = document.querySelector('input[placeholder*="الرقم المدني"], input[name*="civil"], input[id*="civil"]');
+  if (civilId) {
+    civilId.dataset.msgPattern = civilId.dataset.msgPattern || 'الرجاء إدخال الرقم المدني بشكل صحيح (أرقام فقط).';
+    civilId.dataset.msgType = civilId.dataset.msgType || 'الرجاء إدخال أرقام فقط.';
+    civilId.dataset.msgRequired = civilId.dataset.msgRequired || 'الرجاء إدخال الرقم المدني.';
+  }
+  const dateTime = document.querySelector('input[type="datetime-local"], input[id*="dt"]');
+  if (dateTime) {
+    dateTime.dataset.msgRequired = dateTime.dataset.msgRequired || 'الرجاء اختيار التاريخ والوقت.';
+  }
+  const phone = document.querySelector('input[type="tel"], input[name*="phone"], input[placeholder*="هاتف"]');
+  if (phone) {
+    phone.dataset.msgType = phone.dataset.msgType || 'الرجاء إدخال رقم هاتف صحيح.';
+    phone.dataset.msgPattern = phone.dataset.msgPattern || 'الرجاء إدخال رقم هاتف بالصيغة الصحيحة.';
+  }
+})();
+</script>
+
+</body>
+
+</html>

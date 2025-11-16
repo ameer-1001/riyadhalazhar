@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دخول الإدارة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face{font-family:'Cairo';src:url('https://fonts.gstatic.com/s/cairo/v22/SLXGc1nY6HkvalIhTeg.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+    *{font-family:'Cairo',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    :root{--brand-magenta:#B51A78;--brand-blue:#1E6ACB;--brand-yellow:#FFD54A;--bg-dark:#0f172a}
+    .bg-brand{background:radial-gradient(1000px 500px at 80% -10%,color-mix(in oklab,var(--brand-magenta) 30%,transparent),transparent 60%),radial-gradient(1000px 500px at 10% 120%,color-mix(in oklab,var(--brand-blue) 30%,transparent),transparent 60%),linear-gradient(180deg,#0e1426,#0f172a 60%,#0f172a)}
+    .tile{background:linear-gradient(160deg,color-mix(in oklab,var(--brand-magenta) 8%,#fff) 0%,color-mix(in oklab,var(--brand-blue) 10%,#fff) 100%);color:#0b1324;border:1px solid color-mix(in oklab,var(--brand-blue) 25%,transparent)}
+    .btn{border:1px solid color-mix(in oklab,var(--brand-blue) 40%,var(--brand-magenta) 40%);background:linear-gradient(90deg,var(--brand-magenta),var(--brand-blue));color:#fff}
+    .tab{background:#2b2f44;color:#e6e8ef;border:1px solid rgba(255,255,255,.18)}
+    .tab[aria-pressed="true"]{background:#4b4e64;color:#c3f6e7;border-color:rgba(16,185,129,.4)}
+  </style>
+</head>
+<body class="min-h-screen bg-brand text-slate-100">
+  <main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-1 h-7 bg-emerald-500 rounded-full"></div>
+      <h1 class="text-2xl font-bold tracking-tight">دخول الإدارة</h1>
+    </div>
+
+    <!-- نموذج الدخول (غير معدل شكلاً) -->
+    <form class="grid grid-cols-1 md:grid-cols-2 gap-4" id="loginForm">
+      <div class="rounded-2xl tile text-slate-900 p-4 shadow-xl md:col-span-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">اسم المستخدم</label>
+            <input type="text" id="admin-user" class="w-full h-11 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">كلمة المرور</label>
+            <input type="password" id="admin-pass" class="w-full h-11 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm" required />
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 flex items-center justify-between gap-3">
+        <a href="index.html" class="px-4 py-2 rounded-xl border border-emerald-400/40 bg-brand text-slate-100 hover:bg-slate-800 transition text-sm">رجوع</a>
+        <button type="submit" class="inline-flex items-center gap-2 px-5 py-2 rounded-2xl bg-brand text-emerald-300 border border-emerald-400/40 hover:bg-slate-800 hover:text-emerald-200 shadow-lg transition text-sm">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12l18-9-4 18-5-7-9-2z"/></svg>
+          دخول
+        </button>
+      </div>
+    </form>
+
+    <section id="adminApp" class="mt-10 hidden">
+      <div class="tile rounded-2xl p-4 shadow-xl mb-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" data-tab="student" class="tab px-4 py-2 rounded-xl" aria-pressed="true">طلبات الطلاب</button>
+          <button type="button" data-tab="teacher" class="tab px-4 py-2 rounded-xl" aria-pressed="false">طلبات الكادر التعليمي</button>
+          <span class="text-sm text-slate-300/90 ml-auto">إجمالي: <span id="totalCount">0</span></span>
+        </div>
+      </div>
+
+      <div class="tile rounded-2xl p-4 shadow-xl mb-4">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <input id="q" type="search" placeholder="بحث..." class="h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm">
+          <input id="from" type="date" class="h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm">
+          <input id="to"   type="date" class="h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm">
+          <select id="classFilter" class="h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm"><option value="">الصف</option></select>
+          <select id="sectionFilter" class="h-10 rounded-xl border border-emerald-700/30 bg-white/95 px-3 text-sm"><option value="">الشعبة</option></select>
+        </div>
+        <div class="mt-3 flex items-center gap-3">
+          <button id="exportBtn" class="px-4 py-2 rounded-xl border border-emerald-400/40 bg-brand text-slate-100 text-sm">تصدير إلى Excel</button>
+          <button id="clearBtn"  class="px-4 py-2 rounded-xl border border-emerald-400/40 bg-brand text-slate-100 text-sm">مسح النتائج</button>
+        </div>
+      </div>
+
+      <div id="tab-student" class="tile rounded-2xl p-4 shadow-xl overflow-x-auto">
+        <table class="min-w-full text-sm text-slate-900 bg-white/90 rounded-xl overflow-hidden">
+          <thead class="bg-slate-100">
+            <tr>
+              <th class="px-3 py-2 text-right">التاريخ والوقت</th>
+              <th class="px-3 py-2 text-right">اسم الطالب</th>
+              <th class="px-3 py-2 text-right">الصف</th>
+              <th class="px-3 py-2 text-right">الشعبة</th>
+              <th class="px-3 py-2 text-right">صفة وليّ الأمر</th>
+              <th class="px-3 py-2 text-right">اسم وليّ الأمر</th>
+              <th class="px-3 py-2 text-right">الرقم المدني</th>
+              <th class="px-3 py-2 text-right">السبب</th>
+            </tr>
+          </thead>
+          <tbody id="studentBody"></tbody>
+        </table>
+      </div>
+
+      <div id="tab-teacher" class="tile rounded-2xl p-4 shadow-xl overflow-x-auto hidden">
+        <table class="min-w-full text-sm text-slate-900 bg-white/90 rounded-xl overflow-hidden">
+          <thead class="bg-slate-100">
+            <tr>
+              <th class="px-3 py-2 text-right">التاريخ والوقت</th>
+              <th class="px-3 py-2 text-right">اسم المعلم/المعلمة</th>
+              <th class="px-3 py-2 text-right">الرقم الوظيفي</th>
+              <th class="px-3 py-2 text-right">وقت العودة</th>
+              <th class="px-3 py-2 text-right">السبب</th>
+            </tr>
+          </thead>
+          <tbody id="teacherBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script>
+  (function(){
+    // ======= تسجيل الدخول (بدون تغيير في الشكل) =======
+    async function sha256(s){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+      return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join(''); }
+    async function ensureCreds(){
+      if(localStorage.getItem('admin_creds_v1')) return;
+      const u='admin', p='mooni@85', salt=Math.random().toString(36).slice(2,14);
+      const h=await sha256(p+salt);
+      localStorage.setItem('admin_creds_v1', JSON.stringify({u, salt, hash:h}));
+    }
+    function isAuthed(){ return sessionStorage.getItem('admin_auth_v1')==='1'; }
+    function setAuthed(v){ sessionStorage.setItem('admin_auth_v1', v?'1':'0'); }
+
+    const loginForm = document.getElementById('loginForm');
+    const app = document.getElementById('adminApp');
+    const user = document.getElementById('admin-user');
+    const pass = document.getElementById('admin-pass');
+
+    loginForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      await ensureCreds();
+      const creds = JSON.parse(localStorage.getItem('admin_creds_v1')||'{}');
+      const okUser = (user.value.trim() === creds.u);
+      const okPass = (await sha256(pass.value + creds.salt)) === creds.hash;
+      if(okUser && okPass){ setAuthed(true); app.classList.remove('hidden'); initTabs(); setTab('student'); }
+      else alert('بيانات الدخول غير صحيحة');
+    });
+
+    (async function boot(){ await ensureCreds(); if(isAuthed()){ app.classList.remove('hidden'); initTabs(); setTab('student'); } })();
+
+    // ======= لوحة الإدارة (التبديل بين التبويبات) =======
+    const KEY_STU='student_requests_v1', KEY_TEA='teacher_requests_v1';
+    const tabStudent = document.getElementById('tab-student');
+    const tabTeacher = document.getElementById('tab-teacher');
+    const totalEl = document.getElementById('totalCount');
+    const q=document.getElementById('q'), from=document.getElementById('from'), to=document.getElementById('to');
+    const classFilter=document.getElementById('classFilter'), sectionFilter=document.getElementById('sectionFilter');
+
+    function getData(k){ try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(_){return[]} }
+    function uniq(a){ return [...new Set(a.filter(Boolean))] }
+    function inRange(dt,f,t){ const x=new Date(dt).getTime(); if(f){const a=new Date(f).setHours(0,0,0,0); if(x<a)return false} if(t){const b=new Date(t).setHours(23,59,59,999); if(x>b)return false} return true }
+
+    function setActiveButton(name){
+      document.querySelectorAll('[data-tab]').forEach(btn=>{
+        const active = btn.dataset.tab===name; btn.setAttribute('aria-pressed', active?'true':'false');
+      });
+    }
+
+    function setTab(name){
+      setActiveButton(name);
+      sessionStorage.setItem('admin_active_tab', name);
+      if(name==='student'){ tabStudent.classList.remove('hidden'); tabTeacher.classList.add('hidden'); }
+      else { tabTeacher.classList.remove('hidden'); tabStudent.classList.add('hidden'); }
+      render();
+    }
+
+    function initTabs(){
+      document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click', ()=>setTab(btn.dataset.tab)));
+    }
+
+    function render(){
+      const active = sessionStorage.getItem('admin_active_tab') || 'student';
+      const query = (q.value||'').trim().toLowerCase();
+      const f=from.value, tt=to.value, cls=classFilter.value.trim(), sec=sectionFilter.value.trim();
+
+      if(active==='student'){
+        const data = getData(KEY_STU).filter(r =>
+          (!query || Object.values(r).join(' ').toLowerCase().includes(query)) &&
+          inRange(r.dt, f, tt) && (!cls || r.class===cls) && (!sec || r.section===sec));
+        totalEl.textContent = data.length;
+        classFilter.innerHTML = '<option value=\"\">الصف</option>' + uniq(getData(KEY_STU).map(r=>r.class)).map(v=>`<option>${v}</option>`).join('');
+        sectionFilter.innerHTML = '<option value=\"\">الشعبة</option>' + uniq(getData(KEY_STU).map(r=>r.section)).map(v=>`<option>${v}</option>`).join('');
+        document.getElementById('studentBody').innerHTML = data.map(r=>`
+          <tr class="border-t border-slate-200">
+            <td class="px-3 py-2">${new Date(r.dt).toLocaleString()}</td>
+            <td class="px-3 py-2">${r.name||''}</td>
+            <td class="px-3 py-2">${r.class||''}</td>
+            <td class="px-3 py-2">${r.section||''}</td>
+            <td class="px-3 py-2">${r.guardianRole||''}</td>
+            <td class="px-3 py-2">${r.guardianName||''}</td>
+            <td class="px-3 py-2">${r.civilId||''}</td>
+            <td class="px-3 py-2">${r.reason||''}</td>
+          </tr>`).join('');
+      } else {
+        const data = getData(KEY_TEA).filter(r =>
+          (!query || Object.values(r).join(' ').toLowerCase().includes(query)) && inRange(r.dt, f, tt));
+        totalEl.textContent = data.length;
+        document.getElementById('teacherBody').innerHTML = data.map(r=>`
+          <tr class="border-t border-slate-200">
+            <td class="px-3 py-2">${new Date(r.dt).toLocaleString()}</td>
+            <td class="px-3 py-2">${r.name||''}</td>
+            <td class="px-3 py-2">${r.empId||''}</td>
+            <td class="px-3 py-2">${r.ret||''}</td>
+            <td class="px-3 py-2">${r.reason||''}</td>
+          </tr>`).join('');
+      }
+    }
+
+    [q, from, to, classFilter, sectionFilter].forEach(el=> el && el.addEventListener('input', render));
+  })();
+  </script>
+</body>
+</html>
